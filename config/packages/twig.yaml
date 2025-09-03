@@ -1,6 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
-    globals : '%wish%'
+    globals :
+        wish_params: '%wish%'
 
 when@test:
     twig:

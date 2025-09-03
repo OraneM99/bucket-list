@@ -1,27 +1,67 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
-
-{% block css %}
-    <link rel="stylesheet" href="{{ asset('css/forms.css') }}">
-{% endblock %}
+{% block title %}Inscription{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('verify_email_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <!-- En-tête -->
+                    <div class="card-header bg-gradient bg-success text-white text-center py-3">
+                        <h4 class="mb-0 fw-bold">Créer un compte</h4>
+                    </div>
 
-    <h1>Register</h1>
+                    <!-- Corps -->
+                    <div class="card-body bg-light p-4">
+                        {% for flash_error in app.flashes('verify_email_error') %}
+                            <div class="alert alert-danger shadow-sm mb-3">{{ flash_error }}</div>
+                        {% endfor %}
 
-    {{ form_errors(registrationForm) }}
+                        {{ form_start(registrationForm) }}
 
-    {{ form_start(registrationForm) }}
-    {{ form_row(registrationForm.username) }}
-    {{ form_row(registrationForm.plainPassword, {
-        label: 'Password'
-    }) }}
-    {#        {{ form_row(registrationForm.agreeTerms) }}#}
+                        <!-- Username -->
+                        <div class="mb-3">
+                            {{ form_label(registrationForm.username, 'Nom d\'utilisateur', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            {{ form_widget(registrationForm.username, {'attr': {'class': 'form-control rounded-3 shadow-sm'}}) }}
+                            {{ form_errors(registrationForm.username) }}
+                        </div>
 
-    <button type="submit" class="btn btn-success">Register</button>
-    {{ form_end(registrationForm) }}
+                        <!-- Email -->
+                        <div class="mb-3">
+                            {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control rounded-3 shadow-sm'}}) }}
+                            {{ form_errors(registrationForm.email) }}
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            {{ form_label(registrationForm.plainPassword, 'Mot de passe', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                            {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control rounded-3 shadow-sm'}}) }}
+                            {{ form_errors(registrationForm.plainPassword) }}
+                        </div>
+
+                        <!-- Bouton -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg rounded-3 shadow-sm">
+                                <i class="bi bi-person-plus-fill me-2"></i> S'inscrire
+                            </button>
+                        </div>
+
+                        {{ form_end(registrationForm) }}
+                    </div>
+
+                    <!-- Pied -->
+                    <div class="card-footer text-center bg-white py-3">
+                        <small class="text-muted">
+                            Déjà un compte ?
+                            <a href="{{ path('app_login') }}" class="text-success fw-semibold text-decoration-none">
+                                Connectez-vous ici
+                            </a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

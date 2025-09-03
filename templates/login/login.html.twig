@@ -47,6 +47,16 @@
                                 <i class="bi bi-box-arrow-in-right me-2"></i> Connexion
                             </button>
                         </div>
+
+                        <div class="mb-3 mt-3 form-check text-start">
+                            <input type="checkbox" name="_remember_me" id="remember_me" class="form-check-input">
+                            <label class="form-check-label" for="remember_me">Se souvenir de moi</label>
+                        </div>
+                        <small>
+                            <a href="{{ path('app_forgot_password_request') }}" class="text-primary fw-semibold text-decoration-none">
+                                Mot de passe oublié ?
+                            </a>
+                        </small>
                     </form>
                 </div>
 

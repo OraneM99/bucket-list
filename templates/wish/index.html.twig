@@ -25,6 +25,7 @@
                                             <span class="badge bg-info text-dark ms-2">
                                             {{ wish.category }}
                                         </span>
+                                            <img src="{{ asset(wish_params.backdrop_dir ~ '/' ~ wish.backdrop)}}" class="card-img-top" alt="Image de {{ wish.title }}" loading="lazy" style="height: 370px; object-fit: cover; border-bottom: 1px solid #444;">
                                         </div>
                                         <a href="{{ path('wish_details', {'id': wish.id}) }}"
                                            class="btn btn-sm btn-outline-primary">

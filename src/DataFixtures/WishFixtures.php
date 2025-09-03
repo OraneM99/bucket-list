@@ -2,36 +2,27 @@
 
 namespace App\DataFixtures;
 
-use App\Data\WishList;
 use App\Entity\Wish;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class WishFixtures extends Fixture
+class WishFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        foreach(WishList::$wishes as $key => $wishElement) {
-            $wish = new Wish();
-            $wish->setTitle($wishElement['title'] .' '. $key);
-            $wish->setAuthor($wishElement['author']);
-            $wish->setDateCreated(new \DateTime($wishElement['date']));
-            $wish->setDescription("Ceci est un description");
-            $wish->setIsPublished(true);
+        $wish = new Wish();
+        $wish->setTitle('Mon premier wish');
 
-            $category = $this->getReference(CategoryFixtures::getReferenceKey($wishElement['categoryId']));
-            $wish->setCategory($category);
+        $category = $this->getReference('category_1');
+        $wish->setCategory($category);
 
-            $manager->persist($wish);
-        }
-
+        $manager->persist($wish);
         $manager->flush();
     }
 
-    public function getDependencies()
+    public function getDependencies(): array
     {
-        return [
-            CategoryFixtures::class
-        ];
+        return [CategoryFixtures::class];
     }
 }

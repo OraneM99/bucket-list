@@ -12,16 +12,16 @@ class CategoryFixtures extends Fixture
     public static function getReferenceKey($id)
     {
         return sprintf('category_%s', $id);
-//        return 'category_' . $id;
     }
 
     public function load(ObjectManager $manager): void
     {
-        foreach(CategoryList::$categories as $categoryElement) {
+        foreach (CategoryList::$categories as $categoryElement) {
             $category = new Category();
-            $category->setId($categoryElement['id']);
+
             $category->setName($categoryElement['name']);
             $manager->persist($category);
+
             $this->addReference(self::getReferenceKey($categoryElement['id']), $category);
         }
 

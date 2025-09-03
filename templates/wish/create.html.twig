@@ -16,7 +16,7 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        {{ form_start(wishForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                        {{ form_start(wishForm) }}
 
                         {{ form_widget(wishForm) }}
 
@@ -26,7 +26,7 @@
                             </button>
                         </div>
 
-                        {{ form_end(wishForm, {'render_rest': false}) }}
+                        {{ form_end(wishForm) }}
                     </div>
                 </div>
             </div>
