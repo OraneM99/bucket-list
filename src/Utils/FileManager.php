@@ -2,7 +2,6 @@
 
 namespace App\Utils;
 
-use phpDocumentor\Reflection\Types\Boolean;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
@@ -12,22 +11,25 @@ class FileManager
     {
     }
 
-    public function upload(UploadedFile $file, string $dir, string $title, string $oldRessourceToDelete = null): string
+    public function upload(UploadedFile $file, string $dir, string $title, ?string $oldRessourceToDelete = null): string
     {
-        $title = $this->slugger->slug($title) . '-' . uniqid() . '.' . $file->guessExtension();
-        $file->move($dir, $title);
+        $filename = $this->slugger->slug($title) . '-' . uniqid() . '.' . $file->guessExtension();
+
+        $file->move($dir, $filename);
 
         if ($oldRessourceToDelete) {
             $this->delete($dir, $oldRessourceToDelete);
         }
 
-        return $title;
+        return $filename;
     }
 
-    public function delete(string $dir, string $title): boolean
+    public function delete(string $dir, string $filename): bool
     {
-        if (\file_exists($dir . '/' . $title)) {
-            unlink($dir . '/' . $title);
+        $path = $dir . '/' . $filename;
+
+        if (\file_exists($path)) {
+            unlink($path);
             return true;
         }
 

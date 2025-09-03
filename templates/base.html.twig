@@ -1,45 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Bucket-list!{% endblock %}</title>
-        <link rel="icon" type="image/png" href="{{ asset('images/flavicon.png') }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Bucket-list!{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/flavicon.png') }}">
+    {% block stylesheets %}
+    {% endblock %}
 
-        {% block stylesheets %}
-        {% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body class="d-flex flex-column">
-            <header>
-                <div class="container">
-                    <h1 class="header-logo">
-                        <a href="{{ path('app_home') }}" title="Go back to homepage">
-                            <img src="{{ asset('images/logo.png') }}" id="logo" alt="logo">
-                        </a>
-                        Bucket List
-                    </h1>
-                    {% for status, message in app.flashes %}
-                        {% for message in message %}
-                            <div class="alert alert-{{ status }}">{{ message }}</div>
-                        {% endfor %}
-                    {% endfor %}
-
-                    {% include('_navbar.html.twig') %}
+<!-- HEADER -->
+<header class="bg-opacity-75 bg-dark text-white shadow-sm mb-4">
+        {% include('_navbar.html.twig') %}
+    {% for status, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="container mt-2">
+                <div class="alert alert-{{ status }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close text-white" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
-            </header>
+            </div>
+        {% endfor %}
+    {% endfor %}
+</header>
 
-            <main class="flex-grow-1">
-                <div class="container">
-                    {% block body %} {% endblock %}
-                </div>
-                <footer>
-                    <div class="container">
-                        &copy; Bucket-List {{ "now"|date('Y') }}
-                    </div>
-                </footer>
-            </main>
-    </body>
+<!-- MAIN CONTENT -->
+<main class="flex-grow-1">
+    <div class="container mb-5">
+        {% block body %}{% endblock %}
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-light py-3 mt-auto">
+    <div class="container text-center small">
+        &copy; Bucket-List {{ "now"|date('Y') }} - All rights reserved.
+    </div>
+</footer>
+
+</body>
 </html>

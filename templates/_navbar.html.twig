@@ -1,25 +1,61 @@
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm rounded">
     <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportContent" aria-expanded="false" aria-label="Toggle navigation">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="{{ path('app_home') }}">
+            <img src="{{ asset('images/logo.png') }}" alt="Logo" width="40" class="me-2">
+            <span class="fw-bold">Bucket List</span>
+        </a>
+
+        <!-- Toggler pour mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- Liens -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_home') }}" title="Go back to homepage">
-                        Home
-                    </a>
-                    <a class="nav-link" href="{{ path('app_about') }}" title="About Us">
-                        About Us
-                    </a>
-                    <a class="nav-link" href="{{ path('wish_list') }}" title="Wish List">
-                        Wishlist
-                    </a>
-                    <a class="nav-link" href="{{ path('wish_create') }}" title="Add your wishes">
-                        Add your wishes
-                    </a>
+                    <a class="nav-link text-white" href="{{ path('app_home') }}">Home</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('app_about') }}">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('wish_list') }}">All Wishes</a>
+                </li>
+                {% if app.user %}
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ path('wish_create') }}">Add Yours!</a>
+                    </li>
+                {% endif %}
             </ul>
+
+            <!-- Partie utilisateur -->
+            {% if app.user %}
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item d-flex align-items-center me-3">
+                        <img src="{{ asset('images/avatar.png') }}" alt="Avatar" width="35" class="rounded-circle me-2">
+                        <span class="text-white fw-bold">{{ app.user.username ?: app.user.email }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            {% else %}
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item me-2">
+                        <a class="btn btn-outline-light btn-sm" href="{{ path('app_login') }}">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm" href="{{ path('app_register') }}">Register</a>
+                    </li>
+                </ul>
+            {% endif %}
         </div>
     </div>
 </nav>

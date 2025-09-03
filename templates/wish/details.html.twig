@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wish Details | {{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                {% if not wish %}
+                    <div class="alert alert-danger text-center shadow-sm">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Ce souhait n'existe pas.
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ path('wish_list') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left me-1"></i> Retour à la liste
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0">{{ wish.title }}</h3>
+                        </div>
+
+                        {% if wish.backdrop %}
+                            <img src="{{ asset('uploads/backdrops/' ~ wish.backdrop) }}" alt="{{ wish.title }}" class="img-fluid rounded">
+                        {% endif %}
+
+
+                        <div class="card-body">
+                            {% if wish.description %}
+                                <p class="mb-2"><strong>Description :</strong> {{ wish.description }}</p>
+                            {% else %}
+                                <p class="text-muted fst-italic">Aucune description disponible.</p>
+                            {% endif %}
+
+                            <p class="mb-2">
+                                <strong>Auteur :</strong> {{ wish.author }}
+                            </p>
+
+                            {% if wish.dateCreated %}
+                                <p class="mb-2">
+                                    <strong>Date de création :</strong>
+                                    {{ wish.dateCreated|date("d/m/Y") }}
+                                </p>
+                            {% endif %}
+
+                            <p class="mb-2">
+                                <strong>Catégorie :</strong>
+                                <span class="badge bg-info text-dark">
+                                {{ wish.category.name|capitalize }}
+                            </span>
+                            </p>
+                        </div>
+
+                        <div class="card-footer text-end">
+                            {% if wish.comments|length > 0 %}
+                                <div class="mt-4">
+                                    <h5 class="fw-bold">Commentaires ({{ wish.comments|length }})</h5>
+                                    <ul class="list-group">
+                                        {% for comment in wish.comments %}
+                                            <li class="list-group-item">
+                                                <div class="fw-bold">{{ comment.author }}</div>
+                                                <div class="text-muted small">{{ comment.createdAt|date('d/m/Y H:i') }}</div>
+                                                <p class="mb-0">{{ comment.content }}</p>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <p class="mt-4 text-muted fst-italic">Aucun commentaire pour le moment.</p>
+                            {% endif %}
+
+                            <div class="mt-4">
+                                <h5 class="fw-bold">Ajouter un commentaire</h5>
+                                {{ form_start(form) }}
+                                {{ form_row(form.content) }}
+                                <button class="btn btn-primary btn-sm mt-2">Publier</button>
+                                {{ form_end(form) }}
+                            </div>
+
+                            <a href="{{ path('wish_list') }}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-arrow-left me-1"></i> Retour
+                            </a>
+                            <a href="{{ path('wish_create', {'id': wish.id}) }}" class="btn btn-primary btn-sm">
+                                <i class="bi bi-pencil-square me-1"></i> Modifier
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
