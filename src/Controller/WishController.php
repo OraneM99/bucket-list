@@ -6,6 +6,7 @@ use App\Entity\Comment;
 use App\Entity\Wish;
 use App\Form\CommentType;
 use App\Form\WishType;
+use App\Repository\CommentRepository;
 use App\Repository\WishRepository;
 use App\Util\CensuratorService;
 use App\Utils\FileManager;
@@ -31,7 +32,12 @@ class WishController extends AbstractController
     }
 
     #[Route('/wish/{id}', name: 'details')]
-    public function show(Wish $wish, Request $request, EntityManagerInterface $em): Response
+    public function show(
+        Wish $wish,
+        Request $request,
+        EntityManagerInterface $em,
+        CommentRepository $commentRepository
+    ): Response
     {
         $comment = new Comment();
         $form = $this->createForm(CommentType::class, $comment);
@@ -46,12 +52,16 @@ class WishController extends AbstractController
             $em->flush();
 
             $this->addFlash('success', 'Commentaire ajouté avec succès !');
-            return $this->redirectToRoute('wish_show', ['id' => $wish->getId()]);
+
+            return $this->redirectToRoute('wish_details', ['id' => $wish->getId()]);
         }
+
+        $comments = $commentRepository->findBy(['wish' => $wish], ['createdAt' => 'DESC']);
 
         return $this->render('wish/details.html.twig', [
             'wish' => $wish,
-            'form' => $form->createView(),
+            'form' => $form,
+            'comments' => $comments,
         ]);
     }
 

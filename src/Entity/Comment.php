@@ -29,6 +29,9 @@ class Comment
     #[ORM\ManyToOne(inversedBy: 'comments')]
     private ?Wish $comments = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?int $note = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -90,6 +93,18 @@ class Comment
     public function setComments(?Wish $comments): static
     {
         $this->comments = $comments;
+
+        return $this;
+    }
+
+    public function getNote(): ?int
+    {
+        return $this->note;
+    }
+
+    public function setNote(?int $note): static
+    {
+        $this->note = $note;
 
         return $this;
     }
