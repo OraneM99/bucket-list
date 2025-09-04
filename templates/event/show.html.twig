@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ event.title }}</h1>
+
+    <p><strong>Date :</strong> {{ event.date }}</p>
+    <p><strong>Lieu :</strong> {{ event.location }}</p>
+
+    {% if event.thumbnail %}
+        <img src="{{ event.thumbnail }}" alt="{{ event.title }}" width="300">
+    {% endif %}
+
+    <p><a href="{{ path('event_index') }}">← Retour à la liste</a></p>
+{% endblock %}
